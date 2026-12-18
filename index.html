@@ -252,7 +252,7 @@ section.flow .fs{font:500 12.5px/1.5 var(--sans);color:var(--muted);margin-top:6
 .scr .plk{text-align:center;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;opacity:.95}
 .scr .qrc{align-self:center;width:250px;height:250px;background:#fff;border-radius:20px;padding:16px;display:grid;grid-template-columns:repeat(21,1fr);gap:0}
 .scr .qrc i{display:block}.scr .qrc i.on{background:#111}
-.scr .pwait{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;margin-top:6px}
+.scr .pdemo{display:block;text-align:center;margin:14px auto 0;color:#fff;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.95;cursor:pointer}.scr .pwait{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;margin-top:6px}
 .scr .pck{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border-radius:16px;padding:16px;font-weight:700;font-size:16px}.scr .pck svg{background:#fff;color:#167b45;border-radius:8px;padding:5px;width:30px;height:30px}
 
 /* ===== match the original La&Li partner app board ===== */
@@ -709,7 +709,7 @@ const FLOWS=[
 ]},
 {id:'D',title:'Hand over · unpaid (pay first)',sub:'Collect amount (Generate QR) → handover photo opens right after payment → slide to complete. No delivery code for unpaid orders.',screens:[
  ['Collect amount',S({o:payScr('Amount due','₹3,250','',`<div class="pbt">${ic('scan',19)}Generate QR</div>`)}),'Call button in the header · Generate QR is the only option'],
- ['Collect with QR',S({o:payScr('','₹3,250','Scan with any UPI app',`<div class="qrc">${qrGrid()}</div><div class="pwait"><span class="spin s" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span>Waiting for payment</div>`,1)}),'QR with the amount built in · turns to received by itself'],
+ ['Collect with QR',S({o:payScr('','₹3,250','Scan with any UPI app',`<div class="qrc">${qrGrid()}</div><div class="pwait"><span class="spin s" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span>Waiting for payment</div><div class="lnk pdemo">Mark as paid (demo)</div>`,1)}),'QR with the amount built in · turns to received by itself'],
  ['Handover photo · after payment',S({h:tb('Hand over the bag','',3),b:[cust().replace(O.cust,'Meera Kapoor'),phe('Add handover photo')].join(''),f:sl('Slide to complete',true)}),'Take photo, or use the demo sample photo · the slide unlocks after it'],
 ]},
 {id:'E',title:'Delivered → back to the dark store',sub:'Delivered confirmation → navigation back to the dark store → Home, ready for the next order.',screens:[
@@ -790,7 +790,7 @@ const SCR={};FLOWS.forEach(f=>f.screens.forEach(([c,h],i)=>{SCR[f.id+(i+1)]={h,c
 const ROUTES={K1:{'Acknowledge':'K2'},A1:{'_noti':'A2'},A2:{'Order picked':'B1'},
 B1:{'Reached drop':'B2'},B2:{'Verify code':'$hand','Collect payment':'$hand'},
 C2:{'Slide to complete':'E1'},
-D1:{'QR':'D2'},D2:{'_qr':'D3'},D3:{'Slide to complete':'E1'},
+D1:{'QR':'D2'},D2:{'_qr':'D3','Mark as paid':'D3'},D3:{'Slide to complete':'E1'},
 E1:{'dark store':'E2'},E2:{'next order':'E3'},E3:{},
 
 F2:{'Send now':'F3','Cancel':'<'},F3:{},G1:{'Try again':'A2'},H1:{'About me':'H2','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H2:{'About me':'H1','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H3:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H4:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H5:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H6:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H7:{'Unpaid':'H8','Cancelled':'H9','Aditi':'H10','Neha':'H11','Today':'H9'},H8:{'All':'H7','Cancelled':'H9','Neha':'H11','Today':'H9'},R1:{'start travel':'R2'},R2:{'Reached':'R3'},R3:{'Complete the pickup':'R5','accept it':'R4'},R5:{'dark store':'R6'},R4:{'Report':'R8'},R9:{'next order':'E3'},R6:{'Handed over':'R7'},R7:{'next order':'E3'},I1:{'return inventory':'I2'},I2:{'Slide to hand over':'I4'},I3:{'Slide to hand over':'I4'},I4:{'next order':'E3'},H9:{'Completed':'H7','Yesterday':'H7'},H13:{'View all':'H14'},H14:{'Hide':'H13'},};
