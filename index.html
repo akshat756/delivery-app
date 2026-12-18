@@ -245,6 +245,17 @@ section.flow .fs{font:500 12.5px/1.5 var(--sans);color:var(--muted);margin-top:6
 .scr .phd{display:flex;align-items:center;gap:10px;font-size:18px}.scr .phd b{flex:1;text-align:center;font-weight:700;line-height:1.15}.scr .phd b small{display:block;font-size:11.5px;font-weight:500;opacity:.8;margin-top:1px}.scr .phd i{width:22px}.scr .pcall{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700;font-size:13.5px}
 .scr .pmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.scr .pmid.q{flex:none;padding:26px 0 18px}
 .scr .pmid small,.scr .pft small{font-size:15px;opacity:.85;text-align:center}
+.scr .pdok{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.scr .pring{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.scr .pring span{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.16);animation:pring 1.8s ease-out infinite}
+.scr .pring span+span{animation-delay:.6s}
+.scr .pchk{position:relative;width:104px;height:104px;border-radius:50%;background:#fff;color:#167b45;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:ppop .5s cubic-bezier(.2,1.4,.4,1) both}
+.scr .pchk svg{stroke-width:3}
+.scr .pdok h3{font-size:24px;font-weight:800;margin:0}
+.scr .pdok .pamt{font-size:44px}
+.scr .pdok small{font-size:14px;opacity:.85}
+@keyframes pring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.35);opacity:0}}
+@keyframes ppop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .scr .pamt{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .scr .pft{display:flex;flex-direction:column;gap:12px}
 .scr .pbt{height:58px;border-radius:999px;background:#fff;color:#167b45;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
@@ -361,10 +372,12 @@ body.v-app .wrap{display:none}body.v-app #appView{display:flex}body.v-app #zoomW
 
 h3.jr{font:700 15px var(--sans);margin-top:22px;display:flex;gap:10px;align-items:baseline}h3.jr em{font:500 12px var(--sans);color:var(--muted);font-style:normal}
 
-.scr .noti.nt2{top:10px;left:8px;right:8px;gap:10px;padding:14px 12px 14px 14px;border-radius:22px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.scr .noti.nt2 .n2a{width:46px;height:46px;border-radius:12px;background:#850039;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;white-space:normal;overflow:visible;margin:0}
-.scr .noti.nt2 .n2g{flex:1;min-width:0}.scr .noti.nt2 .n2g small{display:block;font-size:13px;color:#666}.scr .noti.nt2 .n2g b{display:block;font-size:15px;font-weight:800;margin-top:2px;line-height:1.25;white-space:normal}.scr .noti.nt2 .n2g span{display:block;font-size:13px;color:#333;margin-top:3px;white-space:normal;line-height:1.3}
-.scr .noti.nt2 .n2k{width:60px;height:48px;border-radius:24px;background:#a3124d;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 6px rgba(133,0,57,.25);margin:0;overflow:visible}
+.scr .noti.nt2{top:10px;left:8px;right:8px;gap:14px;padding:16px 14px 16px 20px;border-radius:22px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.scr .noti.nt2 .n2a{width:56px;height:56px;border-radius:14px;background:#850039;color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;white-space:normal;overflow:visible;margin:0}
+.scr .noti.nt2 .n2g{flex:1;min-width:0}.scr .noti.nt2 .n2g small{display:flex;align-items:center;gap:6px;font-size:13px;color:#777;font-weight:500}.scr .noti.nt2 .n2d{width:7px;height:7px;border-radius:50%;background:#850039;flex:none}.scr .noti.nt2 .n2g b{display:block;font-size:19px;font-weight:800;margin-top:4px;line-height:1.25;white-space:normal}.scr .noti.nt2 .n2g .n2p{display:flex;align-items:center;gap:10px;margin-top:8px;color:#222;font-size:17px;font-weight:500;white-space:nowrap}.scr .noti.nt2 .n2g .n2p svg{stroke:#850039;flex:none;width:20px;height:20px}
+.scr .noti.nt2 .n2g .n2t{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#333;margin-top:6px}.scr .noti.nt2 .n2g .n2t+.n2t{margin-top:3px;font-weight:500;color:#555}.scr .noti.nt2 .n2g .n2t svg{flex:none;color:#850039;stroke:#850039}
+.scr .noti.nt2 .n2g span{display:block;font-size:13px;color:#333;margin-top:3px;white-space:normal;line-height:1.3}
+.scr .noti.nt2 .n2k{width:64px;height:54px;border-radius:27px;background:#a3124d;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 6px rgba(133,0,57,.25);margin:0;overflow:visible}
 
 .scr .empty .sbtn{width:100%;margin-top:8px}
 .scr .wh{padding:16px;gap:14px;border-radius:18px}.scr .wh .whi{width:54px;height:54px;border-radius:15px}.scr .wh .whi svg{width:27px;height:27px}.scr .wh .g b{font-size:19px;font-weight:800}.scr .wh .whg{width:46px;height:46px}.scr .wh .whg svg{width:21px;height:21px}
@@ -585,7 +598,7 @@ const place=(i,n,sub,a)=>`<div class="place"><div class="nm"><span class="pic">$
 const payScr=(lbl,amt,sub,foot,qr)=>`<div class="pay"><div class="phd">${ic('x',22)}<b>Collect amount<small>Step 3 of 4</small></b><span class="pcall">${ic('phone',15)}Call</span></div><div class="pmid${qr?' q':''}">${lbl?`<small>${lbl}</small>`:''}<div class="pamt">${amt}</div>${sub?`<small>${sub}</small>`:''}</div><div class="pft">${foot}</div></div>`;
 const qrGrid=()=>{let h='',x=7;for(let i=0;i<441;i++){x=(x*1103515245+12345)%2147483648;const r=Math.floor(i/21),c=i%21,f=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);const on=f?((r%6===0||c%6===0||(r%7>1&&r%7<5&&c%7>1&&c%7<5))&&!(r===7||c===7||r===13||c===13)):(x>>16)%2;h+=`<i${on?' class="on"':''}></i>`}return h};
 const toast=t=>`<div class="toast">${ic('check',18)}${t}</div>`;
-const noti=(t,s)=>`<div class="noti nt2"><span class="n2a">L&amp;L</span><div class="n2g"><small>La&amp;Li Partner · now</small><b>${t}</b>${s?`<span>${s}</span>`:''}</div><span class="n2k"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></div>`;
+const noti=(t,s)=>`<div class="noti nt2"><div class="n2g"><small>La&amp;Li Partner · now</small><b>${t}</b>${s?(s.startsWith('<')?s:`<span>${s}</span>`):''}</div><span class="n2k"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></div>`;
 const otp=(d,c='')=>`<div class="otp ${c}">${[0,1,2,3].map(i=>`<span class="${d[i]?'f':(i===d.length&&!c?'c':'')}">${d[i]||''}</span>`).join('')}</div>`;
 const lb=(t,s,c='')=>`<div class="lb" style="${c}"><span class="lbi">${ic('truck',18)}</span><div class="g"><small>${s}</small><b>${t}</b></div><span class="lbg">${ic('chev',16)}</span></div>`;
 const S=({h='',b='',f='',n='',o='',l='',c=''})=>`<div class="scr">${sb()}${h}<div class="ct ${c}">${b}</div>${f?`<div class="ft">${f}</div>`:''}${l}${n}${o}</div>`;
@@ -692,7 +705,7 @@ const retPickBody=()=>[`<div class="pkz"><div class="pkid"><small>Return ID</sma
 const retMap=()=>mapScr().replace(/Ananya Mehra/g,'Priya Sharma').replace('<b>Reach drop</b>','<b>Reach pickup</b>').replace('Flat 1204, Tower B, Palm Grove Residency, Sector 54','B-1204, floor 12, Palm Grove, Sector 42').replace('Leave the bag with the guard at Gate 2 if I don\u2019t answer. Call on arrival.','Leave word with the guard. I\u2019ll come down with the product.').replace(/Reached drop/g,'Reached');
 const FLOWS=[
 {id:'A',title:'Order assigned → pick up',sub:'The order is assigned to her → she taps the order card → collects the sealed bag at the dark store → slides Order picked.',screens:[
- ['Order assigned',S({h:hh(),b:homeBase(),n:nav(),o:noti('New order has been assigned','')}),'Notification drops in and allotted orders line up under Orders · the tick dismisses it · tap a card to start that pickup'],
+ ['Order assigned',S({h:hh(),b:homeBase(),n:nav(),o:noti('New delivery assigned',`<span class="n2p">${ic('clock',16)}4:00 – 5:00 PM</span>`)}),'Notification drops in and allotted orders line up under Orders · the tick dismisses it · tap a card to start that pickup'],
  ['Pick up',S({h:tb('Pick up','',1),c:'scrl',b:pickBody(false),f:sl('Order picked')}),'She collects the sealed bag and slides Order picked'],
 ]},
 {id:'K',title:'Instant order',sub:'An instant order pops up over Home with a live countdown → she taps Acknowledge → a plum card sits under Dark store (Starts in, then Late by) → the arrow opens its pickup screen.',screens:[
@@ -710,6 +723,7 @@ const FLOWS=[
 {id:'D',title:'Hand over · unpaid (pay first)',sub:'Collect amount (Generate QR) → handover photo opens right after payment → slide to complete. No delivery code for unpaid orders.',screens:[
  ['Collect amount',S({o:payScr('Amount due','₹3,250','',`<div class="pbt">${ic('scan',19)}Generate QR</div>`)}),'Call button in the header · Generate QR is the only option'],
  ['Collect with QR',S({o:payScr('','₹3,250','Scan with any UPI app',`<div class="qrc">${qrGrid()}</div><div class="pwait"><span class="spin s" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span>Waiting for payment</div><div class="lnk pdemo">Mark as paid (demo)</div>`,1)}),'QR with the amount built in · turns to received by itself'],
+ ['Payment received',S({o:`<div class="pay"><div class="phd">${ic('x',22)}<b>Collect amount<small>Step 3 of 4</small></b><span class="pcall">${ic('phone',15)}Call</span></div><div class="pdok"><div class="pring"><span></span><span></span><div class="pchk">${ic('check',52)}</div></div><h3>Payment received</h3><div class="pamt">₹3,250</div><small>Paid via UPI · just now</small></div></div>`}),'Shows for 2 seconds after the QR is paid (or Mark as paid), then the handover photo opens'],
  ['Handover photo · after payment',S({h:tb('Hand over the bag','',3),b:[cust().replace(O.cust,'Meera Kapoor'),phe('Add handover photo')].join(''),f:sl('Slide to complete',true)}),'Take photo, or use the demo sample photo · the slide unlocks after it'],
 ]},
 {id:'E',title:'Delivered → back to the dark store',sub:'Delivered confirmation → navigation back to the dark store → Home, ready for the next order.',screens:[
@@ -790,7 +804,7 @@ const SCR={};FLOWS.forEach(f=>f.screens.forEach(([c,h],i)=>{SCR[f.id+(i+1)]={h,c
 const ROUTES={K1:{'Acknowledge':'K2'},A1:{'_noti':'A2'},A2:{'Order picked':'B1'},
 B1:{'Reached drop':'B2'},B2:{'Verify code':'$hand','Collect payment':'$hand'},
 C2:{'Slide to complete':'E1'},
-D1:{'QR':'D2'},D2:{'_qr':'D3','Mark as paid':'D3'},D3:{'Slide to complete':'E1'},
+D1:{'QR':'D2'},D2:{'_qr':'D3','Mark as paid':'D3'},D4:{'Slide to complete':'E1'},D3:{},
 E1:{'dark store':'E2'},E2:{'next order':'E3'},E3:{},
 
 F2:{'Send now':'F3','Cancel':'<'},F3:{},G1:{'Try again':'A2'},H1:{'About me':'H2','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H2:{'About me':'H1','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H3:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H4:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H5:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H6:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H7:{'Unpaid':'H8','Cancelled':'H9','Aditi':'H10','Neha':'H11','Today':'H9'},H8:{'All':'H7','Cancelled':'H9','Neha':'H11','Today':'H9'},R1:{'start travel':'R2'},R2:{'Reached':'R3'},R3:{'Complete the pickup':'R5','accept it':'R4'},R5:{'dark store':'R6'},R4:{'Report':'R8'},R9:{'next order':'E3'},R6:{'Handed over':'R7'},R7:{'next order':'E3'},I1:{'return inventory':'I2'},I2:{'Slide to hand over':'I4'},I3:{'Slide to hand over':'I4'},I4:{'next order':'E3'},H9:{'Completed':'H7','Yesterday':'H7'},H13:{'View all':'H14'},H14:{'Hide':'H13'},};
@@ -806,7 +820,7 @@ function makePhone(el,start,onMove,opt={}){
   if((!opt.unpaid&&['A1'].includes(id)))st.unpaid=false;
   if(id==='C1'||id==='D5'){st.tries=0;}
   st.cur=id;render();
-  if(id==='R8'){st.timer=setTimeout(()=>{if(st.cur==='R8')go('R9');},3000);}
+  if(id==='D3'){st.timer=setTimeout(()=>{if(st.cur==='D3')go('D4');},2200);}if(id==='R8'){st.timer=setTimeout(()=>{if(st.cur==='R8')go('R9');},3000);}
   if(id==='F2'){let n=5;const tick=()=>{n--;const b=el.querySelector('.sxn');if(n<=0){if(st.cur==='F2')go('F3');return;}if(b)b.textContent=n;st.timer=setTimeout(tick,1000);};st.timer=setTimeout(tick,1000);}
 };
  const back=()=>{const p=st.hist.pop();if(p){st.cur=p;clearTimeout(st.timer);render();return;}const up=/^H/.test(st.cur)&&st.cur!=='H1'?'H1':'E3';if(st.cur!==up)go(up,false);};
@@ -871,7 +885,7 @@ function makePhone(el,start,onMove,opt={}){
   if(d==='$help')return openHelp();
   if(d==='$hand')d=st.unpaid?'D1':'C1';
   if((st.cur==='D3'&&txt.includes('Cash collected')))st.paidBy='cash';
-  if(st.cur==='D2'&&d==='D4')st.paidBy='QR';
+  if(st.cur==='D2'&&d==='D3')st.paidBy='QR';
   if(!d){
    const T=txt.replace(/\s+/g,' ');
    if(t.matches('.wh,.whg,.mgo,.mapc')||/^(Navigate|Map)$/.test(T)){toast2('Opening Google Maps…','nav');return;}
@@ -947,7 +961,7 @@ function makePhone(el,start,onMove,opt={}){
 
 /* one order journey: prepaid and unpaid, happy path */
 const JPRE=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['C1','Delivery code'],['C2','Handover photo'],['E1','Delivered'],['E2','Back to dark store']];
-const JUNP=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['D1','Collect amount'],['D2','Collect with QR'],['D3','Handover photo'],['E1','Delivered'],['E2','Back to dark store']];
+const JUNP=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['D1','Collect amount'],['D2','Collect with QR'],['D3','Payment received'],['D4','Handover photo'],['E1','Delivered'],['E2','Back to dark store']];
 const jrow=(list,u)=>`<h3 class="jr">${u?'Unpaid · pay at the door':'Prepaid'}<em>${list.length} steps</em></h3><div class="row">${list.map(([id,c],i)=>`<div class="cell" data-start="${id}" data-unpaid="${u?1:''}"><div class="cap"><i>${i+1}</i><span>${c}</span></div><div class="phone"></div></div>`).join('')}</div>`;
 const jsec=document.createElement('section');jsec.className='flow';jsec.id='f-J';
 jsec.innerHTML=`<h2><span class="id" style="background:#850039">★</span>One order journey<em style="font:500 12.5px var(--sans);color:var(--muted);font-style:normal">happy path, start to finish</em></h2><p class="fs">One order from assignment to back at the dark store, every screen in order. Each phone works: drag the swipes, type the code, add the photo.</p>${jrow(JPRE,0)}${jrow(JUNP,1)}`;
