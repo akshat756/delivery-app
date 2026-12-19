@@ -43,6 +43,7 @@ h1{font:500 40px/1.1 var(--serif);margin:8px 0 8px;letter-spacing:-.01em}
 
 #toBoard{display:none}
 @media (max-width:520px){body.v-app{background:#fff}body.v-app .bar{display:none!important}body.v-app #appView{padding:0;gap:0}body.v-app .apphead,body.v-app .apphint{display:none}body.v-app #appPhone{border-radius:0;box-shadow:none}
+body.v-app #appPhone{width:100vw;height:var(--vh,100dvh)}body.v-app #appPhone .scr{height:calc(var(--vh,100dvh) / var(--s))}body.v-app #appPhone .scr .ct{overflow-y:auto;scrollbar-width:none}body.v-app #appPhone .scr .ct::-webkit-scrollbar{display:none}
 body.v-app .jump{position:fixed;top:6px;left:8px;z-index:50;width:auto}body.v-app .jump span{display:none}body.v-app .jump select{width:150px;font-size:11px;padding:4px 8px;border-radius:999px;border:0;background:rgba(23,23,23,.82);color:#fff}
 body.v-app #toBoard{display:block;position:fixed;top:6px;right:8px;z-index:50;font:600 11px/1 inherit;padding:6px 10px;border-radius:999px;border:0;background:rgba(23,23,23,.82);color:#fff}}
 </style>
@@ -258,6 +259,8 @@ section.flow .fs{font:500 12.5px/1.5 var(--sans);color:var(--muted);margin-top:6
 @keyframes ppop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .scr .pamt{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .scr .pft{display:flex;flex-direction:column;gap:12px}
+.scr .pmid .pbig{display:block;font-size:19px;font-weight:600;opacity:1;margin-top:6px}
+.scr .pbt.pbc{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}.scr .pbt.pbc svg{stroke:#fff}.scr .pay .sl{background:#fff;color:#167b45}.scr .pay .sl i{background:#167b45;color:#fff}.scr .pay .sl i svg{stroke:#fff}
 .scr .pbt{height:58px;border-radius:999px;background:#fff;color:#167b45;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
 .scr .pbt.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.75)}
 .scr .plk{text-align:center;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;opacity:.95}
@@ -390,6 +393,21 @@ h3.jr{font:700 15px var(--sans);margin-top:22px;display:flex;gap:10px;align-item
 
 .scr .won.wfull{flex:1;height:100%;justify-content:center}
 .scr .won.gj{background:radial-gradient(circle at 50% 42%,#3fa06c 0%,#2f8a58 38%,#24704a 100%);gap:0}.scr .won.gj .gjc{width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:0 0 0 18px rgba(255,255,255,.06),0 0 60px rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;margin-bottom:34px}.scr .won.gj .ok{width:96px;height:96px;color:#2f8a58;box-shadow:0 0 30px rgba(255,255,255,.55)}.scr .won.gj h2{font-size:30px;margin:0}.scr .won.gj p{font-size:19px;font-weight:700;opacity:1;margin-top:6px;line-height:1.3}
+.scr .fcol{display:flex;flex-direction:column;gap:10px;width:100%;align-self:stretch;flex:1}.scr .fcol .btn{width:100%}
+.scr .amtc{text-align:center;padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scr .amtc small{font-size:14px;color:#777;font-weight:500}
+.scr .amtc b{font-size:44px;font-weight:800;color:var(--p);letter-spacing:-.01em;line-height:1.1}
+.scr .amtc span{font-size:14px;color:#777;margin-top:4px}
+.scr .amtc.sm{padding:14px 16px}.scr .amtc.sm b{font-size:36px}
+.scr .ct .qrc{width:236px;height:236px;border:1.5px solid var(--ln);box-shadow:0 4px 16px rgba(40,30,20,.06)}
+.scr .pwait2{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;color:#444}
+.scr .ct .pdemo{display:block;text-align:center;color:var(--p);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.scr .cashnote{display:flex;align-items:center;gap:12px;background:#fbf1f5;color:#5a0a2b;border-radius:16px;padding:16px 18px;font-size:19px;font-weight:600;line-height:1.3}.scr .cashnote svg{flex:none;stroke:var(--p)}
+.scr .won.gj{background:#fff;color:#1b1b1b}
+.scr .won.gj .gjc{background:rgba(133,0,57,.07);box-shadow:0 0 0 18px rgba(133,0,57,.04),0 0 50px rgba(133,0,57,.12)}
+.scr .won.gj .ok{background:var(--p);color:#fff;box-shadow:0 10px 26px rgba(133,0,57,.3)}
+.scr .won.gj .ok svg{stroke:#fff}
+.scr .won.gj h2{color:#1b1b1b}.scr .won.gj p{color:#555}
 .scr .won.thx{background:linear-gradient(160deg,#3c9867 0%,#2f7d54 55%,#256944 100%);gap:0}.scr .won.thx h2{font-size:34px;letter-spacing:-.01em;margin:0 0 34px}.scr .won.thx .ok{width:112px;height:112px;box-shadow:0 8px 24px rgba(0,0,0,.15)}.scr .won.thx p{font-size:17px;font-weight:500;line-height:1.4;opacity:1;max-width:270px;margin-top:34px}
 
 .scr .pkz{flex-direction:column;align-items:stretch;gap:8px;padding:10px}
@@ -716,15 +734,14 @@ const FLOWS=[
  ['Map view · on the way',mapScr(),'Comes right after Order picked · live route to the customer, Call and Map in the bottom sheet · slide when she reaches'],
  ['Drop order',S({h:tb('Drop order','',3),c:'scrl',b:deliverBody(),f:sl('Verify code')}),'Opens after \u201cReached drop\u201d · same order details layout · prepaid goes to the code, unpaid to Collect amount'],
 ]},
-{id:'C',title:'Hand over · prepaid',sub:'Customer’s 4-digit code → handover photo → slide to complete.',screens:[
+{id:'C',title:'Hand over · code and photo',sub:'Prepaid and unpaid: customer’s 4-digit code → handover photo. Prepaid: slide to complete. Unpaid: slide to collect payment.',screens:[
  ['Ask for the code',S({h:tb('Hand over the bag','',3),b:[cust(),otp(['4','7'])].join(''),f:sl('Slide to verify code',true)}),'Only the 4-digit code · tap the boxes and type · the slider unlocks at 4 digits · for now any 4-digit code goes through'],
  ['Code matched · handover photo',S({h:tb('Hand over the bag','',3),b:[cust(),otp(['4','7','2','9'],'ok'),phe('Add handover photo')].join(''),f:sl('Slide to complete',true)}),'Take photo, or use the demo sample photo · the slide unlocks after it'],
 ]},
-{id:'D',title:'Hand over · unpaid (pay first)',sub:'Collect amount (Generate QR) → handover photo opens right after payment → slide to complete. No delivery code for unpaid orders.',screens:[
- ['Collect amount',S({o:payScr('Amount due','₹3,250','',`<div class="pbt">${ic('scan',19)}Generate QR</div>`)}),'Call button in the header · Generate QR is the only option'],
- ['Collect with QR',S({o:payScr('','₹3,250','Scan with any UPI app',`<div class="qrc">${qrGrid()}</div><div class="pwait"><span class="spin s" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span>Waiting for payment</div><div class="lnk pdemo">Mark as paid (demo)</div>`,1)}),'QR with the amount built in · turns to received by itself'],
- ['Payment received',S({o:`<div class="pay"><div class="phd">${ic('x',22)}<b>Collect amount<small>Step 3 of 4</small></b><span class="pcall">${ic('phone',15)}Call</span></div><div class="pdok"><div class="pring"><span></span><span></span><div class="pchk">${ic('check',52)}</div></div><h3>Payment received</h3><div class="pamt">₹3,250</div><small>Paid via UPI · just now</small></div></div>`}),'Shows for 2 seconds after the QR is paid (or Mark as paid), then the handover photo opens'],
- ['Handover photo · after payment',S({h:tb('Hand over the bag','',3),b:[cust().replace(O.cust,'Meera Kapoor'),phe('Add handover photo')].join(''),f:sl('Slide to complete',true)}),'Take photo, or use the demo sample photo · the slide unlocks after it'],
+{id:'D',title:'Collect payment · unpaid',sub:'After the code and handover photo · Generate QR or Collect cash → Delivered.',screens:[
+ ['Collect amount',S({h:tb('Collect payment','',3),b:[cust().replace(O.cust,'Meera Kapoor'),`<div class="card amtc"><small>Amount due</small><b>₹3,250</b><span>Choose how the customer is paying</span></div>`].join(''),f:`<div class="fcol">${btn('Generate QR','','scan')}${btn('Collect cash','gh','cash')}</div>`}),'Opens after the handover photo · two options: Generate QR or Collect cash'],
+ ['Collect with QR',S({h:tb('Collect payment','',3),b:`<div class="card amtc sm"><small>Scan with any UPI app</small><b>₹3,250</b></div><div class="qrc">${qrGrid()}</div><div class="pwait2"><span class="spin s"></span>Waiting for payment</div><div class="lnk pdemo">Mark as paid (demo)</div>`}),'QR with the amount built in · once paid, Delivered opens'],
+ ['Collect cash',S({h:tb('Collect payment','',3),b:[cust().replace(O.cust,'Meera Kapoor'),`<div class="card amtc"><small>Collect in cash</small><b>₹3,250</b></div><div class="cashnote">${ic('cash',22)}<span>Count the cash before you confirm</span></div>`].join(''),f:sl('Slide to confirm cash received')}),'Slide once the cash is in hand · Delivered opens'],
 ]},
 {id:'E',title:'Delivered → back to the dark store',sub:'Delivered confirmation → navigation back to the dark store → Home, ready for the next order.',screens:[
  ['Delivered',greatScr('Order delivered successfully!'),'Just Delivered · then back to the dark store'],
@@ -802,16 +819,16 @@ document.querySelector('.kick').textContent+=` · ${total} screens`;
 /* ---------- clickable app: every phone works ---------- */
 const SCR={};FLOWS.forEach(f=>f.screens.forEach(([c,h],i)=>{SCR[f.id+(i+1)]={h,c}}));
 const ROUTES={K1:{'Acknowledge':'K2'},A1:{'_noti':'A2'},A2:{'Order picked':'B1'},
-B1:{'Reached drop':'B2'},B2:{'Verify code':'$hand','Collect payment':'$hand'},
-C2:{'Slide to complete':'E1'},
-D1:{'QR':'D2'},D2:{'_qr':'D3','Mark as paid':'D3'},D4:{'Slide to complete':'E1'},D3:{},
+B1:{'Reached drop':'B2'},B2:{'Verify code':'$hand'},
+C2:{'Slide to complete':'E1','collect payment':'D1'},
+D1:{'QR':'D2','cash':'D3'},D2:{'_qr':'E1','Mark as paid':'E1'},D3:{'cash received':'E1'},
 E1:{'dark store':'E2'},E2:{'next order':'E3'},E3:{},
 
 F2:{'Send now':'F3','Cancel':'<'},F3:{},G1:{'Try again':'A2'},H1:{'About me':'H2','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H2:{'About me':'H1','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H3:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H4:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H5:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H6:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H7:{'Unpaid':'H8','Cancelled':'H9','Aditi':'H10','Neha':'H11','Today':'H9'},H8:{'All':'H7','Cancelled':'H9','Neha':'H11','Today':'H9'},R1:{'start travel':'R2'},R2:{'Reached':'R3'},R3:{'Complete the pickup':'R5','accept it':'R4'},R5:{'dark store':'R6'},R4:{'Report':'R8'},R9:{'next order':'E3'},R6:{'Handed over':'R7'},R7:{'next order':'E3'},I1:{'return inventory':'I2'},I2:{'Slide to hand over':'I4'},I3:{'Slide to hand over':'I4'},I4:{'next order':'E3'},H9:{'Completed':'H7','Yesterday':'H7'},H13:{'View all':'H14'},H14:{'Hide':'H13'},};
 const CODES={C1:'any'};
 const SAMPLE_PHOTO=`<div class="pht"><div class="phi"><div class="bg">${ic('bag',30)}</div></div><div class="phc">${ic('check',14)}Photo added<em class="retake">Retake</em></div></div>`;
 
-const unpaidify=h=>h.replace('Leave the bag with the guard at Gate 2 if I don\u2019t answer. Call on arrival.','Ring the bell twice. I\u2019ll pay by UPI, so keep the QR ready.').replace('</i>Verify code</div>','</i>Collect payment</div>').replace(/B-14/g,'B-09').replace('<span class="ptag paid">PREPAID</span>','<span class="ptag unpaid">UNPAID</span>').replace('oic ok','oic wa').replace(/Ananya Mehra/g,'Meera Kapoor').replace(/Ananya/g,'Meera').replace(/LL-2087/g,'LL-2091').replace(/Flat 1204, Tower B, Palm Grove Residency, Sector 54/g,'Flat 302, Tower A, Ivory Heights, Sector 57');
+const unpaidify=h=>h.replace('Leave the bag with the guard at Gate 2 if I don\u2019t answer. Call on arrival.','Ring the bell twice. I\u2019ll pay by UPI, so keep the QR ready.').replace('</i>Slide to complete</div>','</i>Slide to collect payment</div>').replace(/B-14/g,'B-09').replace('<span class="ptag paid">PREPAID</span>','<span class="ptag unpaid">UNPAID</span>').replace('oic ok','oic wa').replace(/Ananya Mehra/g,'Meera Kapoor').replace(/Ananya/g,'Meera').replace(/LL-2087/g,'LL-2091').replace(/Flat 1204, Tower B, Palm Grove Residency, Sector 54/g,'Flat 302, Tower A, Ivory Heights, Sector 57');
 function makePhone(el,start,onMove,opt={}){
  const st={mode:null,instAck:false,instDone:false,done:new Set(),ord:null,retDone:false,cur:start,start,hist:[],unpaid:opt.unpaid||/^D/.test(start),paidBy:'',code:'',tries:0,fresh:false,timer:0};
  const R=()=>ROUTES[st.cur]||{};
@@ -820,7 +837,7 @@ function makePhone(el,start,onMove,opt={}){
   if((!opt.unpaid&&['A1'].includes(id)))st.unpaid=false;
   if(id==='C1'||id==='D5'){st.tries=0;}
   st.cur=id;render();
-  if(id==='D3'){st.timer=setTimeout(()=>{if(st.cur==='D3')go('D4');},2200);}if(id==='R8'){st.timer=setTimeout(()=>{if(st.cur==='R8')go('R9');},3000);}
+  if(id==='R8'){st.timer=setTimeout(()=>{if(st.cur==='R8')go('R9');},3000);}
   if(id==='F2'){let n=5;const tick=()=>{n--;const b=el.querySelector('.sxn');if(n<=0){if(st.cur==='F2')go('F3');return;}if(b)b.textContent=n;st.timer=setTimeout(tick,1000);};st.timer=setTimeout(tick,1000);}
 };
  const back=()=>{const p=st.hist.pop();if(p){st.cur=p;clearTimeout(st.timer);render();return;}const up=/^H/.test(st.cur)&&st.cur!=='H1'?'H1':'E3';if(st.cur!==up)go(up,false);};
@@ -883,9 +900,9 @@ function makePhone(el,start,onMove,opt={}){
   if(!d&&/^(Close|Cancel|Keep going)$/.test(txt))return back();
   if(d==='<')return back();
   if(d==='$help')return openHelp();
-  if(d==='$hand')d=st.unpaid?'D1':'C1';
-  if((st.cur==='D3'&&txt.includes('Cash collected')))st.paidBy='cash';
-  if(st.cur==='D2'&&d==='D3')st.paidBy='QR';
+  if(d==='$hand')d='C1';
+  if(st.cur==='D3'&&d==='E1')st.paidBy='cash';
+  if(st.cur==='D2'&&d==='E1')st.paidBy='QR';
   if(!d){
    const T=txt.replace(/\s+/g,' ');
    if(t.matches('.wh,.whg,.mgo,.mapc')||/^(Navigate|Map)$/.test(T)){toast2('Opening Google Maps…','nav');return;}
@@ -961,7 +978,7 @@ function makePhone(el,start,onMove,opt={}){
 
 /* one order journey: prepaid and unpaid, happy path */
 const JPRE=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['C1','Delivery code'],['C2','Handover photo'],['E1','Delivered'],['E2','Back to dark store']];
-const JUNP=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['D1','Collect amount'],['D2','Collect with QR'],['D3','Payment received'],['D4','Handover photo'],['E1','Delivered'],['E2','Back to dark store']];
+const JUNP=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['D1','Collect amount'],['D2','Collect with QR'],['D3','Collect cash'],['E1','Delivered'],['E2','Back to dark store']];
 const jrow=(list,u)=>`<h3 class="jr">${u?'Unpaid · pay at the door':'Prepaid'}<em>${list.length} steps</em></h3><div class="row">${list.map(([id,c],i)=>`<div class="cell" data-start="${id}" data-unpaid="${u?1:''}"><div class="cap"><i>${i+1}</i><span>${c}</span></div><div class="phone"></div></div>`).join('')}</div>`;
 const jsec=document.createElement('section');jsec.className='flow';jsec.id='f-J';
 jsec.innerHTML=`<h2><span class="id" style="background:#850039">★</span>One order journey<em style="font:500 12.5px var(--sans);color:var(--muted);font-style:normal">happy path, start to finish</em></h2><p class="fs">One order from assignment to back at the dark store, every screen in order. Each phone works: drag the swipes, type the code, add the photo.</p>${jrow(JPRE,0)}${jrow(JUNP,1)}`;
@@ -980,7 +997,7 @@ document.querySelectorAll('#flows .cell').forEach(cell=>{
 /* single big phone */
 const appEl=document.getElementById('appPhone'),capEl=document.getElementById('appCap');
 const app=window.__app=makePhone(appEl,'K1',s=>{capEl.textContent=s.cur+' · '+SCR[s.cur].c;const js=document.getElementById('jumpSel');if(js&&[...js.options].some(o=>o.value===s.cur))js.value=s.cur;fit();});
-const fit=()=>{const mob=innerWidth<=520;const s=mob?Math.min(innerWidth/390,innerHeight/844):Math.min(1,(innerHeight-150)/844,(innerWidth-24)/390);appEl.style.setProperty('--as',s.toFixed(3));};
+const fit=()=>{const mob=innerWidth<=520;const s=mob?innerWidth/390:Math.min(1,(innerHeight-150)/844,(innerWidth-24)/390);appEl.style.setProperty('--vh',innerHeight+'px');appEl.style.setProperty('--as',s.toFixed(3));};
 const setView=v=>{document.body.classList.toggle('v-app',v==='app');document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='app'){app.render();scrollTo(0,0);}try{history.replaceState(null,'',v==='board'?'#board':location.pathname);}catch(e){}};
 document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v);});
 document.getElementById('appBack').addEventListener('click',()=>app.back());
@@ -992,7 +1009,7 @@ const jumpSel=document.getElementById('jumpSel');
 jumpSel.innerHTML=FLOWS.map(f=>`<optgroup label="${f.title.replace(/&/g,'&amp;')}">${f.screens.map(([c],i)=>`<option value="${f.id}${i+1}">${f.title.replace(/&/g,'&amp;')} · ${String(c).replace(/&/g,'&amp;')}</option>`).join('')}</optgroup>`).join('');
 document.getElementById('toBoard').addEventListener('click',()=>setView('board'));
 setView(location.hash==='#board'?'board':'app');
-jumpSel.addEventListener('change',()=>{const v=jumpSel.value;app.reset();if(v!=='A1')app.go(v);});
+jumpSel.addEventListener('change',()=>{const v=jumpSel.value;app.reset();if(!/^K/.test(v)){app.st.instAck=true;app.st.instDone=true;}if(v==='E3')app.st.done.add('LL-2087');if(v!==app.st.cur)app.go(v);app.st.hist=[];});
 
 document.getElementById('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--s',b.dataset.z);document.querySelectorAll('#zoom button').forEach(x=>x.classList.toggle('on',x===b));});
 }
