@@ -399,7 +399,7 @@ h3.jr{font:700 15px var(--sans);margin-top:22px;display:flex;gap:10px;align-item
 .scr .amtc b{font-size:44px;font-weight:800;color:var(--p);letter-spacing:-.01em;line-height:1.1}
 .scr .amtc span{font-size:14px;color:#777;margin-top:4px}
 .scr .amtc.sm{padding:14px 16px}.scr .amtc.sm b{font-size:36px}
-.scr .ct .qrc{width:236px;height:236px;border:1.5px solid var(--ln);box-shadow:0 4px 16px rgba(40,30,20,.06)}
+.scr .ct .qrc{width:220px;height:220px;flex:none;border:1.5px solid var(--ln);box-shadow:0 4px 16px rgba(40,30,20,.06)}
 .scr .pwait2{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;color:#444}
 .scr .ct .pdemo{display:block;text-align:center;color:var(--p);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .scr .cashnote{display:flex;align-items:center;gap:12px;background:#fbf1f5;color:#5a0a2b;border-radius:16px;padding:16px 18px;font-size:19px;font-weight:600;line-height:1.3}.scr .cashnote svg{flex:none;stroke:var(--p)}
@@ -734,13 +734,15 @@ const FLOWS=[
  ['Map view · on the way',mapScr(),'Comes right after Order picked · live route to the customer, Call and Map in the bottom sheet · slide when she reaches'],
  ['Drop order',S({h:tb('Drop order','',3),c:'scrl',b:deliverBody(),f:sl('Verify code')}),'Opens after \u201cReached drop\u201d · same order details layout · prepaid goes to the code, unpaid to Collect amount'],
 ]},
-{id:'C',title:'Hand over · code and photo',sub:'Prepaid and unpaid: customer’s 4-digit code → handover photo. Prepaid: slide to complete. Unpaid: slide to collect payment.',screens:[
+{id:'C',title:'Hand over · prepaid',sub:'Customer’s 4-digit code → handover photo → slide to complete.',screens:[
  ['Ask for the code',S({h:tb('Hand over the bag','',3),b:[cust(),otp(['4','7'])].join(''),f:sl('Slide to verify code',true)}),'Only the 4-digit code · tap the boxes and type · the slider unlocks at 4 digits · for now any 4-digit code goes through'],
  ['Code matched · handover photo',S({h:tb('Hand over the bag','',3),b:[cust(),otp(['4','7','2','9'],'ok'),phe('Add handover photo')].join(''),f:sl('Slide to complete',true)}),'Take photo, or use the demo sample photo · the slide unlocks after it'],
 ]},
-{id:'D',title:'Collect payment · unpaid',sub:'After the code and handover photo · Generate QR or Collect cash → Delivered.',screens:[
+{id:'D',title:'Hand over · unpaid',sub:'Customer’s 4-digit code → handover photo → collect payment (Generate QR or Collect cash) → Delivered.',screens:[
+ ['Ask for the code',S({h:tb('Hand over the bag','',3),b:[cust().replace(O.cust,'Meera Kapoor'),otp(['4','7'])].join(''),f:sl('Slide to verify code',true)}),'Same as prepaid · any 4-digit code goes through for now'],
+ ['Code matched · handover photo',S({h:tb('Hand over the bag','',3),b:[cust().replace(O.cust,'Meera Kapoor'),otp(['4','7','2','9'],'ok'),phe('Add handover photo')].join(''),f:sl('Slide to collect payment',true)}),'Take photo, or use the demo sample photo · the slide unlocks after it and opens Collect payment'],
  ['Collect amount',S({h:tb('Collect payment','',3),b:[cust().replace(O.cust,'Meera Kapoor'),`<div class="card amtc"><small>Amount due</small><b>₹3,250</b><span>Choose how the customer is paying</span></div>`].join(''),f:`<div class="fcol">${btn('Generate QR','','scan')}${btn('Collect cash','gh','cash')}</div>`}),'Opens after the handover photo · two options: Generate QR or Collect cash'],
- ['Collect with QR',S({h:tb('Collect payment','',3),b:`<div class="card amtc sm"><small>Scan with any UPI app</small><b>₹3,250</b></div><div class="qrc">${qrGrid()}</div><div class="pwait2"><span class="spin s"></span>Waiting for payment</div><div class="lnk pdemo">Mark as paid (demo)</div>`}),'QR with the amount built in · once paid, Delivered opens'],
+ ['Collect with QR',S({h:tb('Collect payment','',3),b:cust().replace(O.cust,'Meera Kapoor')+`<div class="card amtc sm"><small>Scan with any UPI app</small><b>₹3,250</b></div><div class="qrc">${qrGrid()}</div><div class="pwait2"><span class="spin s"></span>Waiting for payment</div><div class="lnk pdemo">Mark as paid (demo)</div>`}),'QR with the amount built in · once paid, Delivered opens'],
  ['Collect cash',S({h:tb('Collect payment','',3),b:[cust().replace(O.cust,'Meera Kapoor'),`<div class="card amtc"><small>Collect in cash</small><b>₹3,250</b></div><div class="cashnote">${ic('cash',22)}<span>Count the cash before you confirm</span></div>`].join(''),f:sl('Slide to confirm cash received')}),'Slide once the cash is in hand · Delivered opens'],
 ]},
 {id:'E',title:'Delivered → back to the dark store',sub:'Delivered confirmation → navigation back to the dark store → Home, ready for the next order.',screens:[
@@ -820,22 +822,22 @@ document.querySelector('.kick').textContent+=` · ${total} screens`;
 const SCR={};FLOWS.forEach(f=>f.screens.forEach(([c,h],i)=>{SCR[f.id+(i+1)]={h,c}}));
 const ROUTES={K1:{'Acknowledge':'K2'},A1:{'_noti':'A2'},A2:{'Order picked':'B1'},
 B1:{'Reached drop':'B2'},B2:{'Verify code':'$hand'},
-C2:{'Slide to complete':'E1','collect payment':'D1'},
-D1:{'QR':'D2','cash':'D3'},D2:{'_qr':'E1','Mark as paid':'E1'},D3:{'cash received':'E1'},
+C2:{'Slide to complete':'E1'},
+D1:{},D2:{'collect payment':'D3'},D3:{'QR':'D4','cash':'D5'},D4:{'_qr':'E1','Mark as paid':'E1'},D5:{'cash received':'E1'},
 E1:{'dark store':'E2'},E2:{'next order':'E3'},E3:{},
 
 F2:{'Send now':'F3','Cancel':'<'},F3:{},G1:{'Try again':'A2'},H1:{'About me':'H2','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H2:{'About me':'H1','Last orders':'H7','Travel':'H3','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H3:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H4:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H5:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H6:{'Today':'H3','Week':'H4','Monthly':'H5','Custom':'H6','About me':'H2','Last orders':'H7','Travel':'H1','Attendance':'H12','Money':'H13','Legal':'H15','Help & support':'$help'},H7:{'Unpaid':'H8','Cancelled':'H9','Aditi':'H10','Neha':'H11','Today':'H9'},H8:{'All':'H7','Cancelled':'H9','Neha':'H11','Today':'H9'},R1:{'start travel':'R2'},R2:{'Reached':'R3'},R3:{'Complete the pickup':'R5','accept it':'R4'},R5:{'dark store':'R6'},R4:{'Report':'R8'},R9:{'next order':'E3'},R6:{'Handed over':'R7'},R7:{'next order':'E3'},I1:{'return inventory':'I2'},I2:{'Slide to hand over':'I4'},I3:{'Slide to hand over':'I4'},I4:{'next order':'E3'},H9:{'Completed':'H7','Yesterday':'H7'},H13:{'View all':'H14'},H14:{'Hide':'H13'},};
-const CODES={C1:'any'};
+const CODES={C1:'any',D1:'any'};
 const SAMPLE_PHOTO=`<div class="pht"><div class="phi"><div class="bg">${ic('bag',30)}</div></div><div class="phc">${ic('check',14)}Photo added<em class="retake">Retake</em></div></div>`;
 
-const unpaidify=h=>h.replace('Leave the bag with the guard at Gate 2 if I don\u2019t answer. Call on arrival.','Ring the bell twice. I\u2019ll pay by UPI, so keep the QR ready.').replace('</i>Slide to complete</div>','</i>Slide to collect payment</div>').replace(/B-14/g,'B-09').replace('<span class="ptag paid">PREPAID</span>','<span class="ptag unpaid">UNPAID</span>').replace('oic ok','oic wa').replace(/Ananya Mehra/g,'Meera Kapoor').replace(/Ananya/g,'Meera').replace(/LL-2087/g,'LL-2091').replace(/Flat 1204, Tower B, Palm Grove Residency, Sector 54/g,'Flat 302, Tower A, Ivory Heights, Sector 57');
+const unpaidify=h=>h.replace('Leave the bag with the guard at Gate 2 if I don\u2019t answer. Call on arrival.','Ring the bell twice. I\u2019ll pay by UPI, so keep the QR ready.').replace(/B-14/g,'B-09').replace('<span class="ptag paid">PREPAID</span>','<span class="ptag unpaid">UNPAID</span>').replace('oic ok','oic wa').replace(/Ananya Mehra/g,'Meera Kapoor').replace(/Ananya/g,'Meera').replace(/LL-2087/g,'LL-2091').replace(/Flat 1204, Tower B, Palm Grove Residency, Sector 54/g,'Flat 302, Tower A, Ivory Heights, Sector 57');
 function makePhone(el,start,onMove,opt={}){
  const st={mode:null,instAck:false,instDone:false,done:new Set(),ord:null,retDone:false,cur:start,start,hist:[],unpaid:opt.unpaid||/^D/.test(start),paidBy:'',code:'',tries:0,fresh:false,timer:0};
  const R=()=>ROUTES[st.cur]||{};
  const render=()=>{let h=SCR[st.cur].h;if(st.mode==='inst'&&/^[A-E]/.test(st.cur)&&!/^(A1|E3)$/.test(st.cur))h=instify(h);if(st.unpaid&&!/^(D|A1$|E3|F|H|I|R)/.test(st.cur))h=unpaidify(h);el.innerHTML=h;homeFix();post();onMove&&onMove(st);};
  const go=(id,push=true)=>{if(!SCR[id])return;clearTimeout(st.timer);if(id==='K2')st.instAck=true;if(id==='E1'&&st.ord&&st.ord!=='RT'){st.done.add(st.ord);if(st.ord===INST.id)st.instDone=true;}if(id==='R7'||id==='R9')st.retDone=true;if(id==='F3'&&st.cur==='F2')push=false;if(push&&st.cur!==id)st.hist.push(st.cur);
   if((!opt.unpaid&&['A1'].includes(id)))st.unpaid=false;
-  if(id==='C1'||id==='D5'){st.tries=0;}
+  if(id==='C1'||id==='D1'){st.tries=0;}
   st.cur=id;render();
   if(id==='R8'){st.timer=setTimeout(()=>{if(st.cur==='R8')go('R9');},3000);}
   if(id==='F2'){let n=5;const tick=()=>{n--;const b=el.querySelector('.sxn');if(n<=0){if(st.cur==='F2')go('F3');return;}if(b)b.textContent=n;st.timer=setTimeout(tick,1000);};st.timer=setTimeout(tick,1000);}
@@ -864,7 +866,7 @@ function makePhone(el,start,onMove,opt={}){
  }
  function verify(t){
   if(st.code.length<4)return shake(t);
-  const typed=st.code;go('C2');
+  const typed=st.code;go(st.cur==='D1'?'D2':'C2');
   el.querySelectorAll('.otp span').forEach((x,i)=>{x.textContent=typed[i];});
  }
  function gate(){const tk=el.querySelectorAll('.rtk');if(!tk.length)return;const ok=[...tk].every(t=>t.classList.contains('on'))&&!!el.querySelector('.pht');el.querySelectorAll('.sl').forEach(x=>x.classList.toggle('off',!ok));}
@@ -900,9 +902,9 @@ function makePhone(el,start,onMove,opt={}){
   if(!d&&/^(Close|Cancel|Keep going)$/.test(txt))return back();
   if(d==='<')return back();
   if(d==='$help')return openHelp();
-  if(d==='$hand')d='C1';
-  if(st.cur==='D3'&&d==='E1')st.paidBy='cash';
-  if(st.cur==='D2'&&d==='E1')st.paidBy='QR';
+  if(d==='$hand')d=st.unpaid?'D1':'C1';
+  if(st.cur==='D5'&&d==='E1')st.paidBy='cash';
+  if(st.cur==='D4'&&d==='E1')st.paidBy='QR';
   if(!d){
    const T=txt.replace(/\s+/g,' ');
    if(t.matches('.wh,.whg,.mgo,.mapc')||/^(Navigate|Map)$/.test(T)){toast2('Opening Google Maps…','nav');return;}
@@ -978,7 +980,7 @@ function makePhone(el,start,onMove,opt={}){
 
 /* one order journey: prepaid and unpaid, happy path */
 const JPRE=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['C1','Delivery code'],['C2','Handover photo'],['E1','Delivered'],['E2','Back to dark store']];
-const JUNP=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['D1','Collect amount'],['D2','Collect with QR'],['D3','Collect cash'],['E1','Delivered'],['E2','Back to dark store']];
+const JUNP=[['A1','Order assigned'],['A2','Pick up'],['B1','Map · reach drop'],['B2','Drop order'],['D1','Verify code'],['D2','Handover photo'],['D3','Collect amount'],['D4','Collect with QR'],['D5','Collect cash'],['E1','Delivered'],['E2','Back to dark store']];
 const jrow=(list,u)=>`<h3 class="jr">${u?'Unpaid · pay at the door':'Prepaid'}<em>${list.length} steps</em></h3><div class="row">${list.map(([id,c],i)=>`<div class="cell" data-start="${id}" data-unpaid="${u?1:''}"><div class="cap"><i>${i+1}</i><span>${c}</span></div><div class="phone"></div></div>`).join('')}</div>`;
 const jsec=document.createElement('section');jsec.className='flow';jsec.id='f-J';
 jsec.innerHTML=`<h2><span class="id" style="background:#850039">★</span>One order journey<em style="font:500 12.5px var(--sans);color:var(--muted);font-style:normal">happy path, start to finish</em></h2><p class="fs">One order from assignment to back at the dark store, every screen in order. Each phone works: drag the swipes, type the code, add the photo.</p>${jrow(JPRE,0)}${jrow(JUNP,1)}`;
